@@ -1,0 +1,21 @@
+package com.billeldamouche.trojangalactic.ui.welcome;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import com.billeldamouche.trojangalactic.databinding.FragmentWelcomeBinding;
+
+public class WelcomeFragment extends Fragment {
+    private FragmentWelcomeBinding binding;
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        binding = FragmentWelcomeBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
+}
+

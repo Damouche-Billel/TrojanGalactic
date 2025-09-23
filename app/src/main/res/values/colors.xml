@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_sci_fi">#00FFF7</color>
+    <color name="on_primary_sci_fi">#001F2D</color>
+    <color name="secondary_sci_fi">#FF00C8</color>
+    <color name="on_secondary_sci_fi">#FFFFFF</color>
+    <color name="bg_sci_fi">#0A0A23</color>
+    <color name="on_bg_sci_fi">#E0E0E0</color>
+    <color name="primary_sci_fi_night">#00B3A6</color>
+    <color name="on_primary_sci_fi_night">#001F2D</color>
+    <color name="secondary_sci_fi_night">#B3008F</color>
+    <color name="on_secondary_sci_fi_night">#FFFFFF</color>
+    <color name="bg_sci_fi_night">#050512</color>
+    <color name="on_bg_sci_fi_night">#B0B0B0</color>
+</resources>
+

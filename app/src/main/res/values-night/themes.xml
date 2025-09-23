@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TrojanGalactic" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/primary_sci_fi_night</item>
+        <item name="colorOnPrimary">@color/on_primary_sci_fi_night</item>
+        <item name="colorSecondary">@color/secondary_sci_fi_night</item>
+        <item name="colorOnSecondary">@color/on_secondary_sci_fi_night</item>
+        <item name="android:windowBackground">@color/bg_sci_fi_night</item>
+        <item name="android:textColorPrimary">@color/on_bg_sci_fi_night</item>
+    </style>
+</resources>
