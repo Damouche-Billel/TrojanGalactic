@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp"
+    app:strokeColor="@color/primary_sci_fi"
+    app:strokeWidth="1dp"
+    app:cardBackgroundColor="#1A1A1A"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <!-- Enemy Icon -->
+        <ImageView
+            android:id="@+id/enemy_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/enemy_icon_background_outlined"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_camera" />
+
+        <!-- Text Content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Enemy Name -->
+            <TextView
+                android:id="@+id/enemy_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cameras"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textColor="@color/on_bg_sci_fi"
+                android:textStyle="bold"
+                android:typeface="monospace" />
+
+            <!-- Brief Description -->
+            <TextView
+                android:id="@+id/enemy_brief_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Avoid detection by staying in shadows."
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                android:textColor="@color/on_bg_sci_fi_secondary"
+                android:typeface="monospace"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <!-- Arrow Icon -->
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_arrow_forward"
+            android:tint="@color/primary_sci_fi"
+            android:contentDescription="View details" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

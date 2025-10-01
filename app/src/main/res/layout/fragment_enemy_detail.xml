@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/welcome_background">
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="100dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Enemy Icon -->
+            <ImageView
+                android:id="@+id/enemy_detail_icon"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="40dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/enemy_icon_background_outlined"
+                android:padding="16dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_camera" />
+
+            <!-- Enemy Name -->
+            <TextView
+                android:id="@+id/enemy_detail_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:letterSpacing="0.02"
+                android:shadowColor="#80000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="6"
+                android:text="Enemy Name"
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge"
+                android:textColor="@color/primary_sci_fi"
+                android:textStyle="bold"
+                android:typeface="monospace" />
+
+            <!-- Threat Level -->
+            <TextView
+                android:id="@+id/enemy_detail_threat_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="THREAT LEVEL: HIGH"
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textColor="@color/secondary_sci_fi"
+                android:textStyle="bold"
+                android:typeface="monospace" />
+
+            <!-- Description Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="8dp"
+                app:strokeColor="@color/primary_sci_fi"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/overlay_surface">
+
+                <TextView
+                    android:id="@+id/enemy_detail_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:text="Enemy description"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    android:textColor="@color/on_bg_sci_fi"
+                    android:typeface="monospace"
+                    android:lineSpacingExtra="4dp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Detection Method Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="8dp"
+                app:strokeColor="@color/primary_sci_fi"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/overlay_surface">
+
+                <TextView
+                    android:id="@+id/enemy_detail_detection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:text="DETECTION: Method"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/on_bg_sci_fi"
+                    android:textStyle="bold"
+                    android:typeface="monospace" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Counter Strategy Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="8dp"
+                app:strokeColor="@color/primary_sci_fi"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/overlay_surface">
+
+                <TextView
+                    android:id="@+id/enemy_detail_counter_strategy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:text="COUNTER STRATEGY: Strategy"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/on_bg_sci_fi"
+                    android:textStyle="bold"
+                    android:typeface="monospace" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Weaknesses Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="8dp"
+                app:strokeColor="@color/secondary_sci_fi"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/overlay_surface">
+
+                <TextView
+                    android:id="@+id/enemy_detail_weaknesses"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:text="WEAKNESSES: List"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/secondary_sci_fi"
+                    android:typeface="monospace"
+                    android:lineSpacingExtra="4dp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Back Button anchored to bottom -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/back_button"
+        style="@style/Widget.Material3.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="32dp"
+        android:elevation="8dp"
+        android:paddingHorizontal="32dp"
+        android:paddingVertical="16dp"
+        android:text="BACK"
+        android:textColor="@color/on_primary_sci_fi"
+        android:textStyle="bold"
+        android:typeface="monospace"
+        android:minWidth="180dp"
+        android:maxWidth="280dp"
+        app:backgroundTint="@color/primary_sci_fi"
+        app:cornerRadius="20dp"
+        app:rippleColor="@color/overlay_primary"
+        app:strokeColor="@color/primary_sci_fi"
+        app:strokeWidth="2dp" />
+
+</FrameLayout>

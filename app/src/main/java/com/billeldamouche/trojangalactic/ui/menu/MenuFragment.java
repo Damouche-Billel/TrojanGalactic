@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
+import com.billeldamouche.trojangalactic.R;
 import com.billeldamouche.trojangalactic.databinding.FragmentMenuBinding;
 
 public class MenuFragment extends Fragment {
@@ -22,10 +23,9 @@ public class MenuFragment extends Fragment {
     }
 
     private void setupClickListeners() {
-        // Enemies button - navigate to enemies fragment (to be created)
+        // Enemies button - navigate to enemies fragment
         binding.enemiesButton.setOnClickListener(v -> {
-            // TODO: Navigate to enemies fragment when created
-            // Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_enemiesFragment);
+            Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_enemiesFragment);
         });
 
         // Game Story button - navigate to game story fragment (to be created)

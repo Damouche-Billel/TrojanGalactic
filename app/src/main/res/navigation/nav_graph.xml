@@ -19,6 +19,28 @@
     <fragment
         android:id="@+id/menuFragment"
         android:name="com.billeldamouche.trojangalactic.ui.menu.MenuFragment"
-        android:label="Mission Briefing" />
+        android:label="Mission Briefing">
+        <action
+            android:id="@+id/action_menuFragment_to_enemiesFragment"
+            app:destination="@id/enemiesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/enemiesFragment"
+        android:name="com.billeldamouche.trojangalactic.ui.enemies.EnemiesFragment"
+        android:label="Enemy Intel">
+        <action
+            android:id="@+id/action_enemiesFragment_to_enemyDetailFragment"
+            app:destination="@id/enemyDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/enemyDetailFragment"
+        android:name="com.billeldamouche.trojangalactic.ui.enemies.EnemyDetailFragment"
+        android:label="Enemy Details">
+        <argument
+            android:name="enemy_name"
+            app:argType="string" />
+    </fragment>
 
 </navigation>
