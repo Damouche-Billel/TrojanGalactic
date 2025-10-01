@@ -33,10 +33,9 @@ public class MenuFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_gameStoryFragment);
         });
 
-        // Survival Tips button - navigate to survival tips fragment (to be created)
+        // Survival Tips button - navigate to survival tips fragment
         binding.survivalTipsButton.setOnClickListener(v -> {
-            // TODO: Navigate to survival tips fragment when created
-            // Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_survivalTipsFragment);
+            Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_survivalTipsFragment);
         });
 
         // How To Play button - navigate to how to play fragment (to be created)

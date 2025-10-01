@@ -26,6 +26,9 @@
         <action
             android:id="@+id/action_menuFragment_to_gameStoryFragment"
             app:destination="@id/gameStoryFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_survivalTipsFragment"
+            app:destination="@id/survivalTipsFragment" />
     </fragment>
 
     <fragment
@@ -50,5 +53,10 @@
         android:id="@+id/gameStoryFragment"
         android:name="com.billeldamouche.trojangalactic.ui.story.GameStoryFragment"
         android:label="Game Story" />
+
+    <fragment
+        android:id="@+id/survivalTipsFragment"
+        android:name="com.billeldamouche.trojangalactic.ui.tips.SurvivalTipsFragment"
+        android:label="Survival Tips" />
 
 </navigation>
