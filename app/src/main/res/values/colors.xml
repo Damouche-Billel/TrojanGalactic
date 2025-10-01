@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_sci_fi">#00FFF7</color>
-    <color name="on_primary_sci_fi">#001F2D</color>
-    <color name="secondary_sci_fi">#FF00C8</color>
+    <!-- Enhanced Sci-Fi Color Palette for Room Background -->
+    <color name="primary_sci_fi">#A165F8</color>
+    <color name="primary_sci_fi_variant">#7B3FF2</color>
+    <color name="on_primary_sci_fi">#FFFFFF</color>
+    <color name="secondary_sci_fi">#E91E63</color>
+    <color name="secondary_sci_fi_variant">#C2185B</color>
     <color name="on_secondary_sci_fi">#FFFFFF</color>
-    <color name="bg_sci_fi">#0A0A23</color>
-    <color name="on_bg_sci_fi">#E0E0E0</color>
-    <color name="primary_sci_fi_night">#00B3A6</color>
-    <color name="on_primary_sci_fi_night">#001F2D</color>
-    <color name="secondary_sci_fi_night">#B3008F</color>
-    <color name="on_secondary_sci_fi_night">#FFFFFF</color>
-    <color name="bg_sci_fi_night">#050512</color>
-    <color name="on_bg_sci_fi_night">#B0B0B0</color>
-</resources>
 
+    <!-- Background colors that complement the room image -->
+    <color name="bg_sci_fi">#0D0A1A</color>
+    <color name="bg_sci_fi_surface">#1A1625</color>
+    <color name="bg_sci_fi_card">#2D2537</color>
+    <color name="on_bg_sci_fi">#F0E6FF</color>
+    <color name="on_bg_sci_fi_secondary">#D4C2E3</color>
+
+    <!-- Accent colors for glowing effects -->
+    <color name="accent_glow">#BB86FC</color>
+    <color name="accent_glow_dim">#9C4DCC</color>
+    <color name="warning_sci_fi">#FFB347</color>
+    <color name="error_sci_fi">#FF4757</color>
+
+    <!-- Night theme variants -->
+    <color name="primary_sci_fi_night">#8E4EC6</color>
+    <color name="on_primary_sci_fi_night">#FFFFFF</color>
+    <color name="secondary_sci_fi_night">#D81B60</color>
+    <color name="on_secondary_sci_fi_night">#FFFFFF</color>
+    <color name="bg_sci_fi_night">#0A0814</color>
+    <color name="on_bg_sci_fi_night">#E8D5F2</color>
+
+    <!-- Overlay colors for UI elements -->
+    <color name="overlay_surface">#2A1E3A</color>
+    <color name="overlay_primary">#33A165F8</color>
+</resources>

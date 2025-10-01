@@ -1,11 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.TrojanGalactic" parent="Theme.Material3.DayNight">
+    <!-- Enhanced Sci-Fi Theme for Room Background -->
+    <style name="Theme.TrojanGalactic" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary colors -->
         <item name="colorPrimary">@color/primary_sci_fi</item>
+        <item name="colorPrimaryVariant">@color/primary_sci_fi_variant</item>
         <item name="colorOnPrimary">@color/on_primary_sci_fi</item>
+
+        <!-- Secondary colors -->
         <item name="colorSecondary">@color/secondary_sci_fi</item>
+        <item name="colorSecondaryVariant">@color/secondary_sci_fi_variant</item>
         <item name="colorOnSecondary">@color/on_secondary_sci_fi</item>
+
+        <!-- Background and surface colors -->
         <item name="android:windowBackground">@color/bg_sci_fi</item>
+        <item name="colorSurface">@color/bg_sci_fi_surface</item>
+        <item name="colorOnSurface">@color/on_bg_sci_fi</item>
+
+        <!-- Text colors -->
         <item name="android:textColorPrimary">@color/on_bg_sci_fi</item>
+        <item name="android:textColorSecondary">@color/on_bg_sci_fi_secondary</item>
+
+        <!-- Status bar styling for immersive experience -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- Navigation bar styling -->
+        <item name="android:navigationBarColor">@color/bg_sci_fi</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Enhanced Material 3 styling -->
+        <item name="colorError">@color/error_sci_fi</item>
+        <item name="colorOutline">@color/accent_glow_dim</item>
+        <item name="colorSurfaceVariant">@color/bg_sci_fi_card</item>
+
+        <!-- Elevation and shadows for depth -->
+        <item name="elevationOverlayEnabled">true</item>
+        <item name="elevationOverlayColor">@color/overlay_primary</item>
+    </style>
+
+    <!-- Night theme variant -->
+    <style name="Theme.TrojanGalactic.Night" parent="Theme.TrojanGalactic">
+        <item name="colorPrimary">@color/primary_sci_fi_night</item>
+        <item name="colorOnPrimary">@color/on_primary_sci_fi_night</item>
+        <item name="colorSecondary">@color/secondary_sci_fi_night</item>
+        <item name="colorOnSecondary">@color/on_secondary_sci_fi_night</item>
+        <item name="android:windowBackground">@color/bg_sci_fi_night</item>
+        <item name="android:textColorPrimary">@color/on_bg_sci_fi_night</item>
     </style>
 </resources>
