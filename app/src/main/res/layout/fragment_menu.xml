@@ -11,7 +11,7 @@
         android:layout_height="match_parent"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="32dp">
+        android:padding="24dp">
 
         <!-- Title and menu buttons container centered in available space -->
         <LinearLayout
@@ -19,7 +19,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
 
             <!-- Menu Title -->
             <TextView
@@ -37,7 +38,11 @@
                 android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge"
                 android:textColor="@color/primary_sci_fi"
                 android:textStyle="bold"
-                android:typeface="monospace" />
+                android:typeface="monospace"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="20sp"
+                android:autoSizeMaxTextSize="32sp"
+                android:maxLines="2" />
 
             <!-- Menu Buttons Container -->
             <LinearLayout
@@ -50,8 +55,9 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/enemies_button"
                     style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="280dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="32dp"
                     android:layout_marginBottom="16dp"
                     android:elevation="4dp"
                     android:paddingVertical="18dp"
@@ -60,6 +66,8 @@
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:typeface="monospace"
+                    android:maxWidth="320dp"
+                    android:minWidth="200dp"
                     app:backgroundTint="@color/overlay_surface"
                     app:cornerRadius="12dp"
                     app:rippleColor="@color/overlay_primary"
@@ -70,8 +78,9 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/game_story_button"
                     style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="280dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="32dp"
                     android:layout_marginBottom="16dp"
                     android:elevation="4dp"
                     android:paddingVertical="18dp"
@@ -80,6 +89,8 @@
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:typeface="monospace"
+                    android:maxWidth="320dp"
+                    android:minWidth="200dp"
                     app:backgroundTint="@color/overlay_surface"
                     app:cornerRadius="12dp"
                     app:rippleColor="@color/overlay_primary"
@@ -90,8 +101,9 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/survival_tips_button"
                     style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="280dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="32dp"
                     android:layout_marginBottom="16dp"
                     android:elevation="4dp"
                     android:paddingVertical="18dp"
@@ -100,6 +112,8 @@
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:typeface="monospace"
+                    android:maxWidth="320dp"
+                    android:minWidth="200dp"
                     app:backgroundTint="@color/overlay_surface"
                     app:cornerRadius="12dp"
                     app:rippleColor="@color/overlay_primary"
@@ -110,8 +124,9 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/how_to_play_button"
                     style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="280dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="32dp"
                     android:elevation="4dp"
                     android:paddingVertical="18dp"
                     android:text="HOW TO PLAY"
@@ -119,6 +134,8 @@
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:typeface="monospace"
+                    android:maxWidth="320dp"
+                    android:minWidth="200dp"
                     app:backgroundTint="@color/overlay_surface"
                     app:cornerRadius="12dp"
                     app:rippleColor="@color/overlay_primary"
@@ -133,7 +150,7 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/back_button"
             style="@style/Widget.Material3.Button"
-            android:layout_width="215dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="32dp"
@@ -144,6 +161,8 @@
             android:textColor="@color/on_primary_sci_fi"
             android:textStyle="bold"
             android:typeface="monospace"
+            android:minWidth="180dp"
+            android:maxWidth="280dp"
             app:backgroundTint="@color/primary_sci_fi"
             app:cornerRadius="20dp"
             app:rippleColor="@color/overlay_primary"
