@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="600"
+    android:interpolator="@android:anim/accelerate_decelerate_interpolator">
+
+    <!-- Scale animation - shrink to center like being sucked into black hole -->
+    <scale
+        android:duration="500"
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="0.0"
+        android:toYScale="0.0" />
+
+    <!-- Rotation animation - spiral effect -->
+    <rotate
+        android:duration="500"
+        android:fromDegrees="0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toDegrees="720" />
+
+    <!-- Alpha animation - fade out -->
+    <alpha
+        android:duration="400"
+        android:fromAlpha="1.0"
+        android:startOffset="100"
+        android:toAlpha="0.0" />
+
+</set>

@@ -6,7 +6,19 @@
     <fragment
         android:id="@+id/welcomeFragment"
         android:name="com.billeldamouche.trojangalactic.ui.welcome.WelcomeFragment"
-        android:label="@string/welcome_title" />
+        android:label="@string/welcome_title">
+        <action
+            android:id="@+id/action_welcomeFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/black_hole_enter"
+            app:exitAnim="@anim/black_hole_exit"
+            app:popEnterAnim="@anim/reverse_black_hole_enter"
+            app:popExitAnim="@anim/reverse_black_hole_exit" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/menuFragment"
+        android:name="com.billeldamouche.trojangalactic.ui.menu.MenuFragment"
+        android:label="Mission Briefing" />
 
 </navigation>
-
