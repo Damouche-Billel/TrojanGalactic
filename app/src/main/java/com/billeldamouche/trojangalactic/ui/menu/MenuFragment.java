@@ -38,10 +38,9 @@ public class MenuFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_survivalTipsFragment);
         });
 
-        // How To Play button - navigate to how to play fragment (to be created)
+        // How To Play button - navigate to how to play fragment
         binding.howToPlayButton.setOnClickListener(v -> {
-            // TODO: Navigate to how to play fragment when created
-            // Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_howToPlayFragment);
+            Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_howToPlayFragment);
         });
 
         // Back button - navigate back to welcome screen
