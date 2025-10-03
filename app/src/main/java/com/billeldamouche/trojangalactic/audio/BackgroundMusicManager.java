@@ -10,15 +10,16 @@ public class BackgroundMusicManager {
     private static BackgroundMusicManager instance;
     private MediaPlayer mediaPlayer;
     private boolean isMusicEnabled = true;
-    private float volume = 0.6f; // Increased to 60% for better audibility
+    private float volume = 0.6f;
     private Context applicationContext;
     private boolean isEmulator = false;
 
+    // Private constructor for singleton
     private BackgroundMusicManager() {
-        // Private constructor for singleton
         detectEmulator();
     }
 
+    // Detect if running on an emulator
     private void detectEmulator() {
         isEmulator = Build.FINGERPRINT.startsWith("generic")
                 || Build.FINGERPRINT.startsWith("unknown")
@@ -29,6 +30,7 @@ public class BackgroundMusicManager {
                 || "google_sdk".equals(Build.PRODUCT);
     }
 
+    // Singleton instance retrieval
     public static BackgroundMusicManager getInstance() {
         if (instance == null) {
             instance = new BackgroundMusicManager();
@@ -36,21 +38,18 @@ public class BackgroundMusicManager {
         return instance;
     }
 
+    // Start or resume background music
     public void startBackgroundMusic(Context context) {
         if (!isMusicEnabled) return;
 
         try {
             if (mediaPlayer == null) {
-                // Use simpler MediaPlayer.create method for reliability
                 mediaPlayer = MediaPlayer.create(context.getApplicationContext(), R.raw.background_loop);
 
                 if (mediaPlayer != null) {
-                    // Apply emulator-specific optimizations
                     if (isEmulator) {
-                        // Reduce volume significantly for emulators to minimize static
                         mediaPlayer.setVolume(0.2f, 0.2f);
 
-                        // Try to set audio session for better emulator handling
                         try {
                             AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
                             if (audioManager != null) {
@@ -58,7 +57,7 @@ public class BackgroundMusicManager {
                                         audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / 2, 0);
                             }
                         } catch (Exception e) {
-                            // Ignore audio manager errors
+                            // Ignored
                         }
                     } else {
                         mediaPlayer.setVolume(volume, volume);
@@ -91,12 +90,14 @@ public class BackgroundMusicManager {
         }
     }
 
+    // Pause background music
     public void pauseBackgroundMusic() {
         if (mediaPlayer != null && mediaPlayer.isPlaying()) {
             mediaPlayer.pause();
         }
     }
 
+    // Resume background music
     public void resumeBackgroundMusic() {
         if (mediaPlayer != null && isMusicEnabled) {
             try {
@@ -107,6 +108,7 @@ public class BackgroundMusicManager {
         }
     }
 
+    // Stop and release background music
     public void stopBackgroundMusic() {
         if (mediaPlayer != null) {
             try {
@@ -122,6 +124,7 @@ public class BackgroundMusicManager {
         }
     }
 
+    // Enable or disable music
     public void setMusicEnabled(boolean enabled) {
         this.isMusicEnabled = enabled;
         if (!enabled) {
@@ -131,12 +134,13 @@ public class BackgroundMusicManager {
         }
     }
 
+    // Set volume with clamping
     public void setVolume(float volume) {
-        // Clamp volume and apply emulator-specific limits
+        // Clamp volume
         if (isEmulator) {
-            this.volume = Math.max(0.0f, Math.min(0.3f, volume)); // Max 30% for emulators
+            this.volume = Math.max(0.0f, Math.min(0.3f, volume));
         } else {
-            this.volume = Math.max(0.0f, Math.min(0.8f, volume)); // Max 80% for real devices
+            this.volume = Math.max(0.0f, Math.min(0.8f, volume));
         }
 
         if (mediaPlayer != null) {
@@ -144,14 +148,17 @@ public class BackgroundMusicManager {
         }
     }
 
+    // Get current volume
     public boolean isMusicEnabled() {
         return isMusicEnabled;
     }
 
+    // Check if music is playing
     public boolean isPlaying() {
         return mediaPlayer != null && mediaPlayer.isPlaying();
     }
 
+    // Check if running on an emulator
     public boolean isRunningOnEmulator() {
         return isEmulator;
     }

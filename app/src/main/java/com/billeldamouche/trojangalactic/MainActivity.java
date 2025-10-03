@@ -8,10 +8,15 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import com.billeldamouche.trojangalactic.audio.BackgroundMusicManager;
 
+/**
+ * MainActivity serves as the entry point for the application.
+ * It manages the fullscreen UI and background music playback.
+ */
 public class MainActivity extends AppCompatActivity {
 
     private BackgroundMusicManager musicManager;
 
+    // Implementation of Activity lifecycle methods
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,28 +47,28 @@ public class MainActivity extends AppCompatActivity {
         musicManager.startBackgroundMusic(this);
     }
 
+    // Resume background music when app comes to foreground
     @Override
     protected void onResume() {
         super.onResume();
-        // Resume background music when app comes to foreground
         if (musicManager != null) {
             musicManager.resumeBackgroundMusic();
         }
     }
 
+    // Pause background music when app goes to background
     @Override
     protected void onPause() {
         super.onPause();
-        // Pause background music when app goes to background
         if (musicManager != null) {
             musicManager.pauseBackgroundMusic();
         }
     }
 
+    // Clean up music resources when app is destroyed
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Clean up music resources when app is destroyed
         if (musicManager != null) {
             musicManager.stopBackgroundMusic();
         }

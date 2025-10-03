@@ -9,6 +9,7 @@ public class Tip {
     private final String content;
     private final int priority; // 1-5, higher means more important
 
+    // Constructor
     public Tip(TipCategory category, String title, String content, int priority) {
         this.category = category;
         this.title = title;
@@ -16,6 +17,7 @@ public class Tip {
         this.priority = Math.max(1, Math.min(5, priority)); // Ensure valid range
     }
 
+    // Getters
     public TipCategory getCategory() {
         return category;
     }
@@ -33,6 +35,7 @@ public class Tip {
     }
 
     public String getPriorityText() {
+        // Convert numeric priority to text
         switch (priority) {
             case 5: return "CRITICAL";
             case 4: return "HIGH";

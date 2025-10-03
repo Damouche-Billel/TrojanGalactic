@@ -11,11 +11,13 @@ import java.util.stream.Collectors;
 public class TipManager {
     private final List<Tip> allTips;
 
+    // Constructor
     public TipManager() {
         allTips = new ArrayList<>();
         initializeTips();
     }
 
+    // Initialize all tips
     private void initializeTips() {
         // STEALTH Tips
         allTips.add(new Tip(TipCategory.STEALTH, "Shadow Movement",
@@ -77,6 +79,7 @@ public class TipManager {
             "Look for blinking lights, open doors, or other indicators that suggest safe passage routes.", 3));
     }
 
+    // Getters
     public List<Tip> getAllTips() {
         return new ArrayList<>(allTips);
     }

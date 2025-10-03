@@ -11,9 +11,14 @@ import androidx.navigation.Navigation;
 import com.billeldamouche.trojangalactic.R;
 import com.billeldamouche.trojangalactic.databinding.FragmentWelcomeBinding;
 
+/**
+ * WelcomeFragment serves as the entry point of the app, providing a welcome screen
+ * with a button to begin the briefing and navigate to the main menu.
+ */
 public class WelcomeFragment extends Fragment {
     private FragmentWelcomeBinding binding;
 
+    // Inflate the layout and set up click listeners
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -22,6 +27,7 @@ public class WelcomeFragment extends Fragment {
         return binding.getRoot();
     }
 
+    // Set up click listener for the Begin Briefing button to navigate to the menu fragment
     private void setupClickListeners() {
         // Begin Briefing button - navigate to menu
         binding.beginBriefingButton.setOnClickListener(v -> {
@@ -29,6 +35,7 @@ public class WelcomeFragment extends Fragment {
         });
     }
 
+    // Clean up binding to avoid memory leaks
     @Override
     public void onDestroyView() {
         super.onDestroyView();

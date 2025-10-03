@@ -17,24 +17,28 @@ import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Fragment to display survival tips in the game.
+ * Includes filtering options by tip categories.
+ */
 public class SurvivalTipsFragment extends Fragment {
     private RecyclerView tipsRecyclerView;
     private TipAdapter tipAdapter;
     private TipManager tipManager;
     private MaterialButton backButton;
-
-    // Filter buttons
     private MaterialButton filterAll, filterStealth, filterPuzzle,
                           filterMovement, filterTiming, filterObservation;
     private List<MaterialButton> filterButtons;
     private MaterialButton activeFilterButton;
 
+    // Implementation of Fragment lifecycle methods
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_survival_tips, container, false);
     }
 
+    // Populate views with data once the view is created
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -46,6 +50,7 @@ public class SurvivalTipsFragment extends Fragment {
         setupBackButton();
     }
 
+    // Initialize UI components
     private void initializeViews(View view) {
         tipsRecyclerView = view.findViewById(R.id.tips_recycler_view);
         backButton = view.findViewById(R.id.back_button);
@@ -71,16 +76,19 @@ public class SurvivalTipsFragment extends Fragment {
         activeFilterButton = filterAll;
     }
 
+    // Setup tip data and adapter
     private void setupTips() {
         tipManager = new TipManager();
         tipAdapter = new TipAdapter(tipManager.getAllTips());
     }
 
+    // Configure RecyclerView
     private void setupRecyclerView() {
         tipsRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         tipsRecyclerView.setAdapter(tipAdapter);
     }
 
+    // Setup filter button click listeners
     private void setupFilterButtons() {
         filterAll.setOnClickListener(v -> {
             setActiveFilter(filterAll);
@@ -113,6 +121,7 @@ public class SurvivalTipsFragment extends Fragment {
         });
     }
 
+    // Update button styles to reflect active filter
     private void setActiveFilter(MaterialButton selectedButton) {
         // Reset all buttons to inactive state
         for (MaterialButton button : filterButtons) {
@@ -129,6 +138,7 @@ public class SurvivalTipsFragment extends Fragment {
         activeFilterButton = selectedButton;
     }
 
+    // Setup back button navigation
     private void setupBackButton() {
         backButton.setOnClickListener(v ->
             Navigation.findNavController(v).navigateUp()

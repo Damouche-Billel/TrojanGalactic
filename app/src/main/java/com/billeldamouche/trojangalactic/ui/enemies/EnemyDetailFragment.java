@@ -29,6 +29,7 @@ public class EnemyDetailFragment extends Fragment {
 
     private Enemy enemy;
 
+    // Factory method to create a new instance of this fragment using the provided parameters.
     public static EnemyDetailFragment newInstance(String enemyName) {
         EnemyDetailFragment fragment = new EnemyDetailFragment();
         Bundle args = new Bundle();
@@ -37,12 +38,14 @@ public class EnemyDetailFragment extends Fragment {
         return fragment;
     }
 
+    // Implementation of Fragment lifecycle methods
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_enemy_detail, container, false);
     }
 
+    // Populate views with enemy data once the view is created
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -52,6 +55,7 @@ public class EnemyDetailFragment extends Fragment {
         setupBackButton();
     }
 
+    // Initialize UI components
     private void initializeViews(View view) {
         enemyIcon = view.findViewById(R.id.enemy_detail_icon);
         enemyName = view.findViewById(R.id.enemy_detail_name);
@@ -63,6 +67,7 @@ public class EnemyDetailFragment extends Fragment {
         backButton = view.findViewById(R.id.back_button);
     }
 
+    // Load enemy data based on the provided enemy name argument
     private void loadEnemyData() {
         if (getArguments() != null) {
             String enemyName = getArguments().getString(ARG_ENEMY_NAME);
@@ -75,6 +80,7 @@ public class EnemyDetailFragment extends Fragment {
         }
     }
 
+    // Populate the views with the enemy's details
     private void populateViews() {
         enemyIcon.setImageResource(enemy.getIconResource());
         enemyName.setText(enemy.getName());
@@ -99,6 +105,7 @@ public class EnemyDetailFragment extends Fragment {
         }
     }
 
+    // Setup back button navigation
     private void setupBackButton() {
         backButton.setOnClickListener(v ->
             Navigation.findNavController(v).navigateUp()

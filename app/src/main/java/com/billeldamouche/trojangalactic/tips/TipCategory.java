@@ -13,11 +13,13 @@ public enum TipCategory {
     private final String displayName;
     private final String description;
 
+    // Constructor
     TipCategory(String displayName, String description) {
         this.displayName = displayName;
         this.description = description;
     }
 
+    // Getters
     public String getDisplayName() {
         return displayName;
     }

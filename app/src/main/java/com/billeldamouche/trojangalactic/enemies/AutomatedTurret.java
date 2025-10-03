@@ -3,10 +3,12 @@ package com.billeldamouche.trojangalactic.enemies;
 import com.billeldamouche.trojangalactic.R;
 
 /**
- * Automated Turret - mounted defensive weapon system
+ * Represents an automated turret enemy in the game.
+ * Turrets are mounted on walls or ceilings and guard key areas.
+ * They activate upon detecting motion and fire rapid energy blasts.
  */
 public class AutomatedTurret extends Enemy {
-
+    // Constructor
     public AutomatedTurret() {
         super("Turrets",
               "Mounted on walls/ceilings guarding key areas. Rapid-fire energy blasts once activated.",
@@ -18,6 +20,7 @@ public class AutomatedTurret extends Enemy {
         setAbilities("Rapid-fire energy blasts", "Area denial", "Motion activation", "Strategic positioning");
     }
 
+    // Overrides - (Inheritance & Polymorphism)
     @Override
     public String getDetectionMethod() {
         return "Motion sensors - instant activation on movement";

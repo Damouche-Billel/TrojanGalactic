@@ -8,14 +8,15 @@ import java.util.List;
  * through the common Enemy interface
  */
 public class EnemyManager {
-    private List<Enemy> enemies;
+    private final List<Enemy> enemies;
 
+    // Constructor
     public EnemyManager() {
         enemies = new ArrayList<>();
         initializeEnemies();
     }
 
-    // Initialize all enemy types - demonstrates polymorphism
+    // Initialize all enemy types - (polymorphism)
     private void initializeEnemies() {
         enemies.add(new SurveillanceCamera());
         enemies.add(new PatrolDrone());
@@ -24,11 +25,12 @@ public class EnemyManager {
         enemies.add(new EnvironmentalTrap());
     }
 
+    // Get all enemies
     public List<Enemy> getAllEnemies() {
-        return new ArrayList<>(enemies); // Return defensive copy
+        return new ArrayList<>(enemies);
     }
 
-    // Polymorphic behavior - each enemy type responds differently
+    // Each enemy type responds differently - (Polymorphism)
     public List<String> getAllThreatAssessments() {
         List<String> assessments = new ArrayList<>();
         for (Enemy enemy : enemies) {
@@ -37,6 +39,7 @@ public class EnemyManager {
         return assessments;
     }
 
+    // Find enemy by name
     public Enemy getEnemyByName(String name) {
         for (Enemy enemy : enemies) {
             if (enemy.getName().equals(name)) {
@@ -46,6 +49,7 @@ public class EnemyManager {
         return null;
     }
 
+    // Filter enemies by threat level
     public List<Enemy> getEnemiesByThreatLevel(int threatLevel) {
         List<Enemy> filtered = new ArrayList<>();
         for (Enemy enemy : enemies) {

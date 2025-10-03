@@ -11,9 +11,14 @@ import androidx.navigation.Navigation;
 import com.billeldamouche.trojangalactic.R;
 import com.billeldamouche.trojangalactic.databinding.FragmentMenuBinding;
 
+/**
+ * MenuFragment serves as the main menu for navigating to different sections of the app.
+ * It provides buttons to access enemies, game story, survival tips, and how to play sections.
+ */
 public class MenuFragment extends Fragment {
     private FragmentMenuBinding binding;
 
+    // Inflate the layout and set up click listeners
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -22,6 +27,7 @@ public class MenuFragment extends Fragment {
         return binding.getRoot();
     }
 
+    // Set up click listeners for each button to navigate to the corresponding fragment
     private void setupClickListeners() {
         // Enemies button - navigate to enemies fragment
         binding.enemiesButton.setOnClickListener(v -> {
@@ -49,6 +55,7 @@ public class MenuFragment extends Fragment {
         });
     }
 
+    // Clean up binding to avoid memory leaks
     @Override
     public void onDestroyView() {
         super.onDestroyView();

@@ -7,8 +7,14 @@ import androidx.navigation.NavController;
 import com.billeldamouche.trojangalactic.R;
 import com.billeldamouche.trojangalactic.databinding.ActivityMainBinding;
 
+/**
+ * MainActivity serves as the host for the app's navigation.
+ * It sets up the NavController to manage fragment transactions.
+ */
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
+
+    // Implementation of Activity lifecycle methods
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -3,10 +3,12 @@ package com.billeldamouche.trojangalactic.enemies;
 import com.billeldamouche.trojangalactic.R;
 
 /**
- * Environmental Traps - passive hazards requiring careful navigation
+ * Represents environmental traps in the game.
+ * Includes laser grids, floor sensors, and collapsing panels.
+ * Forces players to think ahead and stay calm under pressure.
  */
 public class EnvironmentalTrap extends Enemy {
-
+    // Constructor
     public EnvironmentalTrap() {
         super("Traps",
               "Laser grids, floor sensors, and collapsing panels. Force the player to think ahead and stay calm under pressure.",
@@ -18,6 +20,7 @@ public class EnvironmentalTrap extends Enemy {
         setAbilities("Pressure activation", "Laser detection", "Environmental damage", "Area blocking");
     }
 
+    //Overrides - (Inheritance & Polymorphism)
     @Override
     public String getDetectionMethod() {
         return "Pressure plates, laser grids, and proximity sensors";

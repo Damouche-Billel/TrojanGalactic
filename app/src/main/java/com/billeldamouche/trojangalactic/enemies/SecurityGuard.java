@@ -3,10 +3,12 @@ package com.billeldamouche.trojangalactic.enemies;
 import com.billeldamouche.trojangalactic.R;
 
 /**
- * Security Guard (Android Unit) - humanoid robotic enforcer
+ * Represents a security guard enemy in the game.
+ * Humanoid robotic enforcers – fast, precise, merciless.
+ * React aggressively if the player is spotted.
  */
 public class SecurityGuard extends Enemy {
-
+    // Constructor
     public SecurityGuard() {
         super("Guards",
               "Humanoid robotic enforcers – fast, precise, merciless. React aggressively if the player is spotted.",
@@ -18,6 +20,7 @@ public class SecurityGuard extends Enemy {
         setAbilities("Enhanced sensors", "Flashlight illumination", "Aggressive pursuit", "High mobility");
     }
 
+    // Overrides - (Inheritance & Polymorphism)
     @Override
     public String getDetectionMethod() {
         return "Enhanced sensors + flashlight - makes hiding very difficult";

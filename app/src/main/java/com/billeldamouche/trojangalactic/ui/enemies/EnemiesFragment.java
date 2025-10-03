@@ -15,12 +15,17 @@ import com.billeldamouche.trojangalactic.enemies.Enemy;
 import com.billeldamouche.trojangalactic.enemies.EnemyManager;
 import com.google.android.material.button.MaterialButton;
 
+/**
+ * Fragment to display a list of enemies in the game.
+ * Utilizes RecyclerView for efficient list handling.
+ */
 public class EnemiesFragment extends Fragment implements EnemyAdapter.OnEnemyClickListener {
     private RecyclerView enemiesRecyclerView;
     private EnemyAdapter enemyAdapter;
     private EnemyManager enemyManager;
     private MaterialButton backButton;
 
+    // Implementation of Fragment lifecycle methods
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -37,28 +42,33 @@ public class EnemiesFragment extends Fragment implements EnemyAdapter.OnEnemyCli
         setupBackButton();
     }
 
+    // Initialize UI components
     private void initializeViews(View view) {
         enemiesRecyclerView = view.findViewById(R.id.enemies_recycler_view);
         backButton = view.findViewById(R.id.back_button);
     }
 
+    // Setup enemy data and adapter
     private void setupEnemies() {
         enemyManager = new EnemyManager();
         enemyAdapter = new EnemyAdapter(enemyManager.getAllEnemies());
         enemyAdapter.setOnEnemyClickListener(this);
     }
 
+    // Configure RecyclerView
     private void setupRecyclerView() {
         enemiesRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         enemiesRecyclerView.setAdapter(enemyAdapter);
     }
 
+    // Setup back button navigation
     private void setupBackButton() {
         backButton.setOnClickListener(v ->
             Navigation.findNavController(v).navigateUp()
         );
     }
 
+    // Handle enemy item clicks
     @Override
     public void onEnemyClick(Enemy enemy) {
         Bundle args = new Bundle();

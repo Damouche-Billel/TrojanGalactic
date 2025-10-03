@@ -1,27 +1,25 @@
 package com.billeldamouche.trojangalactic.enemies;
 
 /**
- * Abstract base class for all enemies in the Trojan Galactic game.
- * Demonstrates encapsulation with private fields and protected methods,
- * and provides a foundation for inheritance and polymorphism.
+ * Abstract base class for all enemy types in the game.
+ * Implements encapsulation and polymorphism principles.
  */
 public abstract class Enemy {
     protected String name;
     protected String description;
-    protected String briefDescription; // New field for compact cards
-    protected int iconResource; // New field for enemy icons
-    protected int threatLevel; // 1-5 scale
+    protected String briefDescription;
+    protected int iconResource;
+    protected int threatLevel;
     protected boolean isActive;
     protected String[] weaknesses;
     protected String[] abilities;
 
-    // Constructor with encapsulation
     protected Enemy(String name, String description, String briefDescription, int iconResource, int threatLevel) {
         this.name = name;
         this.description = description;
         this.briefDescription = briefDescription;
         this.iconResource = iconResource;
-        this.threatLevel = Math.max(1, Math.min(5, threatLevel)); // Ensure valid range
+        this.threatLevel = Math.max(1, Math.min(5, threatLevel));
         this.isActive = true;
     }
 
@@ -58,7 +56,7 @@ public abstract class Enemy {
         return abilities != null ? abilities.clone() : new String[0];
     }
 
-    // Abstract methods for polymorphism
+    // Abstract methods for (polymorphism)
     public abstract String getDetectionMethod();
     public abstract String getCounterStrategy();
     public abstract String getThreatLevelDescription();
@@ -81,13 +79,11 @@ public abstract class Enemy {
         this.isActive = true;
     }
 
-    // Method demonstrating polymorphism
+    // Method demonstrating (polymorphism)
     public String getFullThreatAssessment() {
-        StringBuilder assessment = new StringBuilder();
-        assessment.append("THREAT: ").append(name).append("\n");
-        assessment.append("Level: ").append(getThreatLevelDescription()).append("\n");
-        assessment.append("Detection: ").append(getDetectionMethod()).append("\n");
-        assessment.append("Counter: ").append(getCounterStrategy());
-        return assessment.toString();
+        return "THREAT: " + name + "\n" +
+                "Level: " + getThreatLevelDescription() + "\n" +
+                "Detection: " + getDetectionMethod() + "\n" +
+                "Counter: " + getCounterStrategy();
     }
 }

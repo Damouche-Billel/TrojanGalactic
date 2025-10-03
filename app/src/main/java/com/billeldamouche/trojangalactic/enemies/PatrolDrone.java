@@ -3,10 +3,12 @@ package com.billeldamouche.trojangalactic.enemies;
 import com.billeldamouche.trojangalactic.R;
 
 /**
- * Patrol Drone enemy - mobile aerial threat with scanning beams
+ * Represents a patrol drone enemy in the game.
+ * Drones float along set paths but can divert if they hear noise.
+ * They use red scanning beams to detect players.
  */
 public class PatrolDrone extends Enemy {
-
+    // Constructor
     public PatrolDrone() {
         super("Drones",
               "Floating machines with red scanning beams. Move along patrol paths but may divert if they hear noise.",
@@ -18,6 +20,7 @@ public class PatrolDrone extends Enemy {
         setAbilities("Aerial mobility", "Red scanning beams", "Audio detection", "Route deviation");
     }
 
+    // Overrides - (Inheritance & Polymorphism)
     @Override
     public String getDetectionMethod() {
         return "Red scanning beams + audio sensors";
